@@ -1,0 +1,108 @@
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Kunci scrolling pas loading */
+    background-color: #070913; /* Warna gelap khas layout lo */
+    font-family: 'Inter', sans-serif;
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #070913;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease-out, visibility 0.5s;
+}
+
+.animation-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.animated-logo {
+    width: 80px; 
+    height: 80px;
+    transform: scale(0); 
+    animation: 
+        logoPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, 
+        logoDraw 1.5s ease-in-out 0.4s forwards; 
+}
+
+.brand-text-container {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: textFadeUp 0.8s ease-out 1.5s forwards; 
+}
+
+.brand-name {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -1px;
+    display: block;
+}
+
+.brand-lab {
+    background: linear-gradient(45deg, #00ffff, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brand-tagline {
+    font-size: 1rem;
+    color: #64748b; 
+    font-weight: 400;
+    display: block;
+    margin-top: 5px;
+}
+
+/* Sembunyikan konten utama di awal */
+.hidden-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease-in;
+}
+
+.show-content {
+    opacity: 1;
+    visibility: visible;
+}
+
+@keyframes logoPopIn {
+    to { transform: scale(1); }
+}
+
+@keyframes logoDraw {
+    from {
+        stroke-dasharray: 170;
+        stroke-dashoffset: 170;
+    }
+    to {
+        stroke-dasharray: 170;
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes textFadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}

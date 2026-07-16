@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUSLAB | Next-Gen Tech & Tactical Lifestyle</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Three.js (Library WebGL) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+        }
+        .glow-purple {
+            filter: blur(150px);
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+        }
+        .glow-blue {
+            filter: blur(150px);
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, rgba(0,0,0,0) 70%);
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen selection:bg-purple-600 selection:text-white relative overflow-x-hidden">
+
+    <!-- ================= LOADING SCREEN ================= -->
+    <div id="nexus-loader" class="fixed inset-0 z-[9999] bg-[#030712] flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
+        <div class="relative w-32 h-32 flex items-center justify-center mb-6">
+            <div class="absolute inset-0 border-2 border-purple-500/10 rounded-full"></div>
+            <div class="absolute inset-0 border-t-2 border-r-2 border-cyan-400 rounded-full animate-spin"></div>
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-purple-500/20 animate-pulse">
+                <svg viewBox="0 0 100 100" class="w-8 h-8 fill-current text-white font-bold drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]">
+                    <path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" />
+                </svg>
+            </div>
+        </div>
+        <div class="text-center space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-[0.25em] text-cyan-400">Loading Global Network</h3>
+            <div class="w-48 h-1 bg-gray-900 rounded-full overflow-hidden relative">
+                <div class="absolute top-0 bottom-0 left-0 bg-gradient-to-r from-purple-600 to-cyan-400 w-full animate-[loadingBar_1.5s_infinite_ease-in-out]" style="transform-origin: left;"></div>
+            </div>
+        </div>
+    </div>
+    <style>
+        @keyframes loadingBar {
+            0% { transform: scaleX(0); }
+            50% { transform: scaleX(0.7); }
+            100% { transform: scaleX(1); opacity: 0; }
+        }
+    </style>
+
+    <div class="absolute top-0 right-1/4 w-[600px] h-[600px] glow-purple pointer-events-none z-0"></div>
+    <div class="absolute bottom-10 left-10 w-[500px] h-[500px] glow-blue pointer-events-none z-0"></div>
+
+    <!-- NAVBAR (Tanpa Ikon Home & Catalog) -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#030712]/75 border-b border-gray-950/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="/" class="flex items-center gap-3 cursor-pointer group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-purple-500/10 transform group-hover:rotate-6 transition-all duration-300">
+                        <svg viewBox="0 0 100 100" class="w-5 h-5 fill-current text-white font-bold drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]">
+                            <path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">
+                        NEXUS<span class="text-purple-500">LAB</span>
+                    </span>
+                </a>
+
+                <div class="flex items-center gap-8">
+                    <a href="/catalog.html" class="text-xs font-semibold px-4 py-2 rounded-xl bg-gray-900 border border-gray-800 text-gray-300 hover:text-white hover:border-gray-700 transition-all">
+                        Go to Catalog
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[calc(100vh-80px)] flex items-center z-10 py-20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20">
+                        <i data-lucide="globe" class="w-4 h-4 text-blue-400 animate-spin" style="animation-duration: 8s;"></i>
+                        <span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest">Worldwide Shipping Ready</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                        Welcome to <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-400">NEXUSLAB</span>
+                    </h1>
+                    
+                    <p class="text-gray-400 text-sm sm:text-base font-light max-w-xl leading-relaxed">
+                       Enjoy your shopping
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <a href="/catalog.html" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 text-white text-sm font-bold shadow-lg hover:opacity-90 transition-opacity flex items-center gap-2">
+                            Explore Catalog <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-80 h-80 sm:w-[480px] sm:h-[480px] flex items-center justify-center">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blue-600/10 to-cyan-500/10 rounded-full blur-3xl"></div>
+                        <div id="hero-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing z-10"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="py-24 relative z-10 border-t border-gray-950/60 bg-[#030712]/40">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold text-purple-400 uppercase tracking-widest">How It Works</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-2">Sistem Terintegrasi & Andal</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-950/20 border border-gray-900/60 rounded-[2rem] p-8 space-y-6 hover:border-purple-500/20 hover:bg-purple-950/5 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-purple-950/40 border border-purple-500/30 flex items-center justify-center text-purple-400">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">NexusMail Notification</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        Setiap pembelian terhubung langsung dengan sistem email pintar kami. Anda akan menerima invoice digital secara instan, update build status hardware, hingga kode resi pelacakan yang terenkripsi aman langsung ke kotak masuk Anda.
+                    </p>
+                </div>
+
+                <div class="bg-gray-950/20 border border-gray-900/60 rounded-[2rem] p-8 space-y-6 hover:border-blue-500/20 hover:bg-blue-950/5 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-blue-950/40 border border-blue-500/30 flex items-center justify-center text-blue-400">
+                        <i data-lucide="truck" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">Electrostatic Shipping</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        Keamanan sirkuit adalah prioritas. Semua produk dikemas menggunakan kantong pelindung anti-statis (ESD Shielding) serta dilapisi pelindung benturan ganda. Dikirim di hari yang sama dengan garansi sampai dengan mulus di meja kerja Anda.
+                    </p>
+                </div>
+
+                <div class="bg-gray-950/20 border border-gray-900/60 rounded-[2rem] p-8 space-y-6 hover:border-emerald-500/20 hover:bg-emerald-950/5 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-950/40 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">High-Tier Advantages</h3>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed">
+                        Kami hanya menyediakan barang 100% original bergaransi resmi. Setiap item telah melewati uji kompatibilitas sistem (compatibility checking) oleh pakar teknologi kami untuk memastikan hardware bekerja maksimal tanpa adanya bottleneck.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-950/80 py-8 relative z-10 text-center text-xs text-gray-500 bg-[#030712]">
+        <p>&copy; 2026 NEXUSLAB. All rights reserved.</p>
+    </footer>
+
+    <!-- ================= 3D JAVASCRIPT ENGINE ================= -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('nexus-loader');
+            if (loader) {
+                loader.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => loader.remove(), 700);
+            }
+        });
+
+        if (typeof THREE !== 'undefined') {
+            const container = document.getElementById('hero-3d-canvas');
+            if (container) {
+                let width = container.clientWidth || 450;
+                let height = container.clientHeight || 450;
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+                camera.position.z = 52;
+
+                const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setSize(width, height);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+
+                const ambientLight = new THREE.AmbientLight(0x1a2636, 0.9);
+                scene.add(ambientLight);
+
+                const sunLight = new THREE.DirectionalLight(0xffffff, 1.6);
+                sunLight.position.set(35, 15, 25);
+                scene.add(sunLight);
+
+                const blueRimLight = new THREE.DirectionalLight(0x3b82f6, 0.6);
+                blueRimLight.position.set(-30, -15, -10);
+                scene.add(blueRimLight);
+
+                const mainGroup = new THREE.Group();
+                scene.add(mainGroup);
+
+                function generateProceduralEarth() {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 2048;
+                    canvas.height = 1024;
+                    const ctx = canvas.getContext('2d');
+
+                    const oceanGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                    oceanGrad.addColorStop(0, '#04132b');
+                    oceanGrad.addColorStop(0.5, '#0b264f');
+                    oceanGrad.addColorStop(1, '#04132b');
+                    ctx.fillStyle = oceanGrad;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    const landShapes = [
+                        [[850, 250], [1050, 200], [1350, 150], [1650, 200], [1750, 350], [1550, 480], [1350, 520], [1150, 580], [1050, 850], [950, 850], [850, 550], [750, 380]],
+                        [[250, 200], [450, 150], [550, 250], [500, 400], [430, 500], [470, 550], [600, 650], [550, 900], [450, 950], [400, 800], [350, 600], [300, 500], [200, 350]],
+                        [[1500, 680], [1650, 680], [1700, 780], [1550, 830], [1450, 780]],
+                        [[0, 980], [2048, 980], [2048, 1024], [0, 1024]]
+                    ];
+
+                    ctx.fillStyle = '#10b981';
+                    landShapes.forEach(polygon => {
+                        ctx.beginPath();
+                        for (let i = 0; i < polygon.length; i++) {
+                            const curr = polygon[i];
+                            const next = polygon[(i + 1) % polygon.length];
+
+                            if (i === 0) ctx.moveTo(curr[0], curr[1]);
+
+                            const segments = 10;
+                            for (let j = 1; j <= segments; j++) {
+                                const t = j / segments;
+                                let px = curr[0] + (next[0] - curr[0]) * t;
+                                let py = curr[1] + (next[1] - curr[1]) * t;
+
+                                px += (Math.sin(py * 0.08) + Math.cos(px * 0.08)) * 12;
+                                py += (Math.sin(px * 0.08) + Math.cos(py * 0.08)) * 12;
+
+                                ctx.lineTo(px, py);
+                            }
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                    });
+
+                    ctx.globalCompositeOperation = 'source-atop';
+                    const landGrad = ctx.createRadialGradient(1024, 512, 100, 1024, 512, 900);
+                    landGrad.addColorStop(0, 'rgba(16, 185, 129, 0.9)');
+                    landGrad.addColorStop(0.5, 'rgba(234, 179, 8, 0.6)');
+                    landGrad.addColorStop(1, 'rgba(6, 78, 59, 0.9)');
+                    ctx.fillStyle = landGrad;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.globalCompositeOperation = 'source-over';
+
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.ellipse(1024, 0, 450, 110, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    return new THREE.CanvasTexture(canvas);
+                }
+
+                function generateProceduralClouds() {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 1024;
+                    canvas.height = 512;
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                    for (let i = 0; i < 45; i++) {
+                        const x = Math.random() * canvas.width;
+                        const y = 80 + Math.random() * 350;
+                        const rx = 100 + Math.random() * 140;
+                        const ry = 25 + Math.random() * 45;
+
+                        const cloudGrad = ctx.createRadialGradient(x, y, 0, x, y, rx);
+                        cloudGrad.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+                        cloudGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.25)');
+                        cloudGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                        ctx.fillStyle = cloudGrad;
+                        ctx.beginPath();
+                        ctx.ellipse(x, y, rx, ry, (Math.random() - 0.5) * 0.15, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    return new THREE.CanvasTexture(canvas);
+                }
+
+                const earthGroup = new THREE.Group();
+                mainGroup.add(earthGroup);
+
+                const earthRadius = 17;
+                const earthGeo = new THREE.SphereGeometry(earthRadius, 64, 64);
+                const earthMat = new THREE.MeshPhongMaterial({
+                    map: generateProceduralEarth(),
+                    shininess: 8,
+                    specular: new THREE.Color(0x112233)
+                });
+                const earthMesh = new THREE.Mesh(earthGeo, earthMat);
+                earthGroup.add(earthMesh);
+
+                const cloudGeo = new THREE.SphereGeometry(earthRadius * 1.018, 64, 64);
+                const cloudMat = new THREE.MeshPhongMaterial({
+                    map: generateProceduralClouds(),
+                    transparent: true,
+                    opacity: 0.85,
+                    blending: THREE.AdditiveBlending,
+                    depthWrite: false
+                });
+                const cloudMesh = new THREE.Mesh(cloudGeo, cloudMat);
+                earthGroup.add(cloudMesh);
+
+                earthGroup.rotation.z = 23.4 * Math.PI / 180;
+
+                const cargoPlaneGroup = new THREE.Group();
+                const planeColor = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35, metalness: 0.15 });
+                const engineColor = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 });
+
+                const fuselageGeo = new THREE.CylinderGeometry(1.2, 1.2, 7, 16);
+                fuselageGeo.rotateX(Math.PI / 2);
+                const fuselage = new THREE.Mesh(fuselageGeo, planeColor);
+                cargoPlaneGroup.add(fuselage);
+
+                const noseGeo = new THREE.SphereGeometry(1.2, 16, 16);
+                const nose = new THREE.Mesh(noseGeo, planeColor);
+                nose.position.z = 3.5;
+                cargoPlaneGroup.add(nose);
+
+                const windshieldGeo = new THREE.BoxGeometry(1.3, 0.45, 1);
+                const windshield = new THREE.Mesh(windshieldGeo, engineColor);
+                windshield.position.set(0, 0.65, 2.6);
+                cargoPlaneGroup.add(windshield);
+
+                const tailConeGeo = new THREE.CylinderGeometry(1.2, 0.3, 2.5, 16);
+                tailConeGeo.rotateX(Math.PI / 2);
+                const tailCone = new THREE.Mesh(tailConeGeo, planeColor);
+                tailCone.position.z = -4.75;
+                cargoPlaneGroup.add(tailCone);
+
+                const wingGeo = new THREE.BoxGeometry(11, 0.15, 2.4);
+                const wings = new THREE.Mesh(wingGeo, planeColor);
+                wings.position.set(0, 0.95, 0.5);
+                cargoPlaneGroup.add(wings);
+
+                const engineGeo = new THREE.CylinderGeometry(0.35, 0.25, 1.3, 16);
+                engineGeo.rotateX(Math.PI / 2);
+
+                const engineOffsets = [
+                    { x: -2.3, y: 0.35, z: 0.9 },
+                    { x: -4.1, y: 0.35, z: 0.9 },
+                    { x: 2.3, y: 0.35, z: 0.9 },
+                    { x: 4.1, y: 0.35, z: 0.9 }
+                ];
+
+                engineOffsets.forEach(offset => {
+                    const engine = new THREE.Mesh(engineGeo, engineColor);
+                    engine.position.set(offset.x, offset.y, offset.z);
+                    cargoPlaneGroup.add(engine);
+                });
+
+                const vStabilizerGeo = new THREE.BoxGeometry(0.15, 3.2, 2.2);
+                const vStabilizer = new THREE.Mesh(vStabilizerGeo, planeColor);
+                vStabilizer.position.set(0, 2.3, -4.8);
+                cargoPlaneGroup.add(vStabilizer);
+
+                const hStabilizerGeo = new THREE.BoxGeometry(4.2, 0.1, 1.3);
+                const hStabilizer = new THREE.Mesh(hStabilizerGeo, planeColor);
+                hStabilizer.position.set(0, 3.8, -4.8);
+                cargoPlaneGroup.add(hStabilizer);
+
+                cargoPlaneGroup.scale.set(0.32, 0.32, 0.32);
+
+                const orbitGroup = new THREE.Group();
+                mainGroup.add(orbitGroup);
+                orbitGroup.add(cargoPlaneGroup);
+
+                const orbitRadius = 21.2;
+                cargoPlaneGroup.position.set(0, 0, orbitRadius);
+                cargoPlaneGroup.rotation.y = Math.PI / 2;
+
+                orbitGroup.rotation.x = 0.32;
+                orbitGroup.rotation.z = -0.25;
+
+                const starsGeometry = new THREE.BufferGeometry();
+                const starsCount = 450;
+                const starPositions = new Float32Array(starsCount * 3);
+
+                for (let i = 0; i < starsCount * 3; i += 3) {
+                    const radius = 100 + Math.random() * 150;
+                    const u = Math.random();
+                    const v = Math.random();
+                    const theta = u * 2.0 * Math.PI;
+                    const phi = Math.acos(2.0 * v - 1.0);
+
+                    starPositions[i] = radius * Math.sin(phi) * Math.cos(theta);
+                    starPositions[i+1] = radius * Math.sin(phi) * Math.sin(theta);
+                    starPositions[i+2] = radius * Math.cos(phi);
+                }
+
+                starsGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+                const starsMaterial = new THREE.PointsMaterial({
+                    color: 0xffffff,
+                    size: 0.6,
+                    transparent: true,
+                    opacity: 0.75,
+                    sizeAttenuation: true
+                });
+                const starField = new THREE.Points(starsGeometry, starsMaterial);
+                scene.add(starField);
+
+                let mouseX = 0, mouseY = 0;
+                let targetX = 0, targetY = 0;
+
+                window.addEventListener('mousemove', (e) => {
+                    const rect = container.getBoundingClientRect();
+                    mouseX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                    mouseY = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                });
+
+                const clock = new THREE.Clock();
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    const elapsedTime = clock.getElapsedTime();
+
+                    earthMesh.rotation.y += 0.001;
+                    cloudMesh.rotation.y += 0.0014;
+
+                    orbitGroup.rotation.y += 0.006;
+
+                    cargoPlaneGroup.rotation.z = 0.3; 
+                    cargoPlaneGroup.rotation.z += Math.sin(elapsedTime * 2.5) * 0.015;
+                    cargoPlaneGroup.position.y = Math.sin(elapsedTime * 1.8) * 0.18;
+
+                    targetX += (mouseX - targetX) * 0.05;
+                    targetY += (mouseY - targetY) * 0.05;
+
+                    mainGroup.rotation.y = targetX * 0.25;
+                    mainGroup.rotation.x = -targetY * 0.25;
+
+                    renderer.render(scene, camera);
+                }
+                animate();
+
+                window.addEventListener('resize', () => {
+                    width = container.clientWidth;
+                    height = container.clientHeight;
+                    camera.aspect = width / height;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(width, height);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

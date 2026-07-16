@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUSLAB | Advanced Hardware & Apparel Catalog</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Mengintegrasikan file CSS loading bawaan kamu -->
+    <link rel="stylesheet" href="style-loading.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+        }
+        .glow-purple {
+            filter: blur(140px);
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(0,0,0,0) 70%);
+        }
+        /* Custom scrollbar super tipis ala cyber */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* ================= 3D LOGO ENGINE ================= */
+        .scene-3d {
+            perspective: 1000px;
+        }
+        .object-3d {
+            transform-style: preserve-3d;
+            animation: spin3D 5s linear infinite;
+        }
+        /* Putar objek dalam koordinat 3D */
+        @keyframes spin3D {
+            0% {
+                transform: rotateX(18deg) rotateY(0deg);
+            }
+            100% {
+                transform: rotateX(18deg) rotateY(360deg);
+            }
+        }
+        .layer-3d {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen selection:bg-purple-600 selection:text-white relative overflow-x-hidden">
+
+    <!-- ================= PREMIUM 3D N LOGO LOADING SCREEN ================= -->
+    <div id="nexus-loader" class="fixed inset-0 z-[100] bg-[#030712] flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
+        <div class="scene-3d w-32 h-32 flex items-center justify-center mb-8">
+            <div class="object-3d w-24 h-24 relative">
+                <!-- 3D Extruded Layers (Membentuk ketebalan 3D nyata pada huruf N) -->
+                <!-- Sisi Paling Belakang (Deep Shadow) -->
+                <div class="absolute inset-0 layer-3d" style="transform: translateZ(-8px); filter: brightness(0.15) blur(1px);">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-purple-900"><path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" /></svg>
+                </div>
+                <div class="absolute inset-0 layer-3d" style="transform: translateZ(-6px); filter: brightness(0.25);">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-purple-800"><path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" /></svg>
+                </div>
+                <div class="absolute inset-0 layer-3d" style="transform: translateZ(-4px); filter: brightness(0.4);">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-purple-700"><path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" /></svg>
+                </div>
+                <div class="absolute inset-0 layer-3d" style="transform: translateZ(-2px); filter: brightness(0.55);">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-purple-600"><path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" /></svg>
+                </div>
+                <!-- Sisi Tengah -->
+                <div class="absolute inset-0 layer-3d" style="transform: translateZ(0px); filter: brightness(0.7);">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-blue-600"><path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" /></svg>
+                </div>
+                <div class="absolute inset-0 layer-3d" style="transform: translateZ(2px); filter: brightness(0.85);">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-blue-500"><path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" /></svg>
+                </div>
+                <div class="absolute inset-0 layer-3d" style="transform: translateZ(4px); filter: brightness(1);">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-cyan-500"><path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" /></svg>
+                </div>
+                <!-- Sisi Terdepan (Glow/Highlights) -->
+                <div class="absolute inset-0 layer-3d" style="transform: translateZ(6px); filter: brightness(1.2); drop-shadow: 0 0 15px rgba(34, 211, 238, 0.8);">
+                    <svg viewBox="0 0 100 100" class="w-full h-full fill-current text-cyan-400"><path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" /></svg>
+                </div>
+            </div>
+        </div>
+        <!-- Progress Text -->
+        <div class="text-center space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-[0.25em] text-cyan-400 animate-pulse">loading catalog</h3>
+            <div class="w-48 h-1 bg-gray-900 rounded-full overflow-hidden relative">
+                <div class="absolute top-0 bottom-0 left-0 bg-gradient-to-r from-purple-600 to-cyan-400 w-full animate-[loadingBar_2s_infinite_ease-in-out]" style="transform-origin: left;"></div>
+            </div>
+        </div>
+    </div>
+    <style>
+        @keyframes loadingBar {
+            0% { transform: scaleX(0); }
+            50% { transform: scaleX(0.7); }
+            100% { transform: scaleX(1); opacity: 0; }
+        }
+    </style>
+
+    <!-- BG GLOW -->
+    <div class="absolute top-0 right-1/4 w-[600px] h-[600px] glow-purple pointer-events-none z-0"></div>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 backdrop-blur-xl bg-[#030712]/75 border-b border-gray-950/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo (Menggunakan Logo N yang Sesuai) -->
+                <a href="/" class="flex items-center gap-3 cursor-pointer group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-purple-500/10 transform group-hover:rotate-6 transition-all duration-300">
+                        <!-- Cybernetic "N" Brand Logo -->
+                        <svg viewBox="0 0 100 100" class="w-5 h-5 fill-current text-white font-bold drop-shadow-[0_2px_8px_rgba(255,255,255,0.4)]">
+                            <path d="M20 20 H38 L62 65 V20 H80 V80 H62 L38 35 V80 H20 Z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-white">
+                        NEXUS<span class="text-purple-500">LAB</span>
+                    </span>
+                </a>
+
+                <!-- Navigation Menu -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-semibold">
+                    <a href="/" class="text-gray-400 hover:text-white hover:text-purple-400 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="home" class="w-4 h-4"></i> Home
+                    </a>
+                    <a href="/catalog.html" class="text-white hover:text-purple-400 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="layers" class="w-4 h-4 text-purple-400"></i> Catalog
+                    </a>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleCartModal()" class="p-2.5 text-gray-400 hover:text-white relative cursor-pointer hover:bg-gray-900 rounded-xl transition-all">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        <span id="cart-badge" class="absolute top-1 right-1 w-4.5 h-4.5 bg-purple-600 text-[10px] font-bold text-white rounded-full flex items-center justify-center border-2 border-[#030712]">0</span>
+                    </button>
+                    <button onclick="openAuthModal('signin')" class="px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-sm hover:bg-gray-200 transition-all active:scale-95 cursor-pointer">
+                        Sign In
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION CATALOG CONTENT -->
+    <section class="py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            
+            <!-- Header Catalog -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold text-purple-400 uppercase tracking-widest">NEXUS PRIME HUB</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mt-1">Multi-Category Nexus Core</h2>
+                <p class="text-gray-400 text-xs sm:text-sm mt-2 font-light">Eksplorasi lini gear premium, aksesoris fungsional, taktis apparel, hingga ekosistem workstation performa tinggi.</p>
+            </div>
+
+            <!-- TAB FILTER KATEGORI UTAMA -->
+            <div class="flex flex-wrap justify-center gap-3 mb-6">
+                <button onclick="changeMainCategory('men')" id="main-men" class="px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-purple-600 text-white transition-all duration-200 cursor-pointer flex items-center gap-2">
+                    <i data-lucide="user" class="w-4 h-4"></i> Men's Gear
+                </button>
+                <button onclick="changeMainCategory('women')" id="main-women" class="px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-gray-900 border border-gray-800 text-gray-400 hover:text-white transition-all duration-200 cursor-pointer flex items-center gap-2">
+                    <i data-lucide="user-check" class="w-4 h-4"></i> Women's Gear
+                </button>
+                <button onclick="changeMainCategory('featured')" id="main-featured" class="px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-gray-900 border border-gray-800 text-gray-400 hover:text-white transition-all duration-200 cursor-pointer flex items-center gap-2">
+                    <i data-lucide="star" class="w-4 h-4"></i> Featured Pack
+                </button>
+                <button onclick="changeMainCategory('clothing')" id="main-clothing" class="px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-gray-900 border border-gray-800 text-gray-400 hover:text-white transition-all duration-200 cursor-pointer flex items-center gap-2">
+                    <i data-lucide="shirt" class="w-4 h-4"></i> Unisex Clothing
+                </button>
+                <button onclick="changeMainCategory('electronics')" id="main-electronics" class="px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-gray-900 border border-gray-800 text-gray-400 hover:text-white transition-all duration-200 cursor-pointer flex items-center gap-2">
+                    <i data-lucide="monitor" class="w-4 h-4"></i> Electronics
+                </button>
+            </div>
+
+            <!-- SUB-KATEGORI FILTER BAR -->
+            <div id="subcategory-wrapper" class="bg-gray-950/60 border border-gray-900 rounded-2xl p-4 mb-10 max-w-4xl mx-auto flex flex-col items-center">
+                <span class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-3" id="sub-title">Sub-Categories Filter</span>
+                <div class="flex flex-wrap justify-center gap-2" id="subcategory-buttons-container">
+                    <!-- Tombol sub-kategori dirender secara dinamis lewat JavaScript -->
+                </div>
+            </div>
+
+            <!-- GRID DISPLAY PRODUK -->
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Produk dirender secara dinamis menggunakan JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CART MODAL + INTEGRASI ESTIMASI ONGKIR KOMERCE -->
+    <div id="cart-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden opacity-0 transition-all duration-300">
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#030712] border-l border-gray-900 p-6 flex flex-col justify-between shadow-2xl">
+            <div class="flex flex-col h-full overflow-hidden">
+                <!-- Header Keranjang -->
+                <div class="flex items-center justify-between pb-4 border-b border-gray-800/60">
+                    <div class="flex items-center gap-2 text-white font-bold text-lg">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-purple-400"></i> Shopping Cart
+                    </div>
+                    <button onclick="toggleCartModal()" class="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-gray-900 cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                
+                <!-- List Item Keranjang -->
+                <div id="cart-items-container" class="flex-1 overflow-y-auto my-4 space-y-4 pr-1">
+                    <p class="text-gray-500 text-sm text-center py-8 font-light">Keranjang belanja kamu masih kosong.</p>
+                </div>
+
+                <!-- INTEGRASI ESTIMASI ONGKIR REAL-TIME KOMERCE -->
+                <div id="shipping-estimator-container" class="border-t border-gray-900 pt-4 pb-2 hidden">
+                    <details class="group border border-gray-800/80 rounded-xl bg-gray-950/40 overflow-hidden">
+                        <summary class="flex items-center justify-between px-4 py-3 text-xs font-bold text-gray-300 cursor-pointer hover:bg-gray-900 transition-colors list-none">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="truck" class="w-4 h-4 text-purple-400"></i> Estimasi Ongkir Komerce
+                            </span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 group-open:rotate-180 transition-transform"></i>
+                        </summary>
+                        <div class="p-4 space-y-3 border-t border-gray-900 bg-black/30">
+                            <!-- Provinsi -->
+                            <div>
+                                <label class="block text-[10px] text-gray-400 mb-1 uppercase font-semibold">Provinsi Tujuan</label>
+                                <select id="shipping-province" onchange="handleProvinceChange()" class="w-full px-3 py-2 bg-[#030712] border border-gray-800 rounded-lg text-xs text-white focus:border-purple-500 focus:outline-none">
+                                    <option value="">Mengambil data provinsi...</option>
+                                </select>
+                            </div>
+                            <!-- Kota/Kecamatan -->
+                            <div>
+                                <label class="block text-[10px] text-gray-400 mb-1 uppercase font-semibold">Kota / Kabupaten</label>
+                                <select id="shipping-city" disabled class="w-full px-3 py-2 bg-[#030712] border border-gray-800 rounded-lg text-xs text-white focus:border-purple-500 focus:outline-none disabled:opacity-50">
+                                    <option value="">Pilih provinsi terlebih dahulu</option>
+                                </select>
+                            </div>
+                            <!-- Kurir -->
+                            <div>
+                                <label class="block text-[10px] text-gray-400 mb-1 uppercase font-semibold">Kurir</label>
+                                <select id="shipping-courier" class="w-full px-3 py-2 bg-[#030712] border border-gray-800 rounded-lg text-xs text-white focus:border-purple-500 focus:outline-none">
+                                    <option value="jne">JNE (Jalur Nugraha Ekakurir)</option>
+                                    <option value="jnt">J&T Express</option>
+                                    <option value="sicepat">SiCepat Express</option>
+                                </select>
+                            </div>
+                            <!-- Tombol Hitung -->
+                            <button onclick="calculateShippingCost()" class="w-full py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs rounded-lg transition-colors cursor-pointer">
+                                Hitung Ongkos Kirim
+                            </button>
+                            <!-- Tampilan Hasil Ongkir -->
+                            <div id="shipping-cost-result" class="hidden text-xs bg-gray-950 p-2.5 rounded-lg border border-gray-900 text-gray-300">
+                                <!-- Hasil ongkir diproses di sini -->
+                            </div>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- Total Ringkasan Checkout -->
+                <div class="border-t border-gray-900 pt-4">
+                    <div class="flex items-center justify-between text-white font-bold mb-4">
+                        <span>Total Belanja:</span>
+                        <span id="cart-total-price" class="font-mono text-purple-400 text-lg">Rp 0</span>
+                    </div>
+                    <button onclick="alert('Proceeding to Secure Checkout!')" class="w-full py-4 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold rounded-xl shadow-lg cursor-pointer hover:opacity-90 transition-opacity">
+                        Proceed To Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL (SIGN IN / SIGN UP) -->
+    <div id="auth-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden opacity-0 transition-all duration-300 flex items-center justify-center p-4">
+        <div id="auth-card" class="relative w-full max-w-md bg-[#030712] border border-gray-800 p-8 rounded-2xl shadow-2xl transform scale-95 transition-all duration-300">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 p-2 text-gray-400 hover:text-white rounded-lg cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- FORM SIGN IN -->
+            <div id="signin-form-wrapper">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-extrabold text-white">Welcome Back</h3>
+                    <p class="text-xs text-gray-400 mt-1">Sign in to your account</p>
+                </div>
+                <form onsubmit="handleAuthSubmit(event, 'Sign In')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 font-semibold">Email Address</label>
+                        <input type="email" required placeholder="name@nexuslab.com" class="w-full px-4 py-3 bg-gray-950 border border-gray-800 focus:border-purple-500 rounded-xl text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 font-semibold">Password</label>
+                        <input type="password" required placeholder="••••••••" class="w-full px-4 py-3 bg-gray-950 border border-gray-800 focus:border-purple-500 rounded-xl text-sm text-white focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-purple-600 to-blue-600 text-white font-bold rounded-xl cursor-pointer hover:opacity-90 transition-opacity">Sign In</button>
+                </form>
+                <div class="mt-6 text-center text-xs text-gray-400">
+                    Don't have an account? <button onclick="switchAuthMode('signup')" class="text-purple-400 hover:underline font-bold cursor-pointer">Sign Up</button>
+                </div>
+            </div>
+
+            <!-- FORM SIGN UP -->
+            <div id="signup-form-wrapper" class="hidden">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-extrabold text-white">Create Account</h3>
+                    <p class="text-xs text-gray-400 mt-1">Join the next-gen tech hub</p>
+                </div>
+                <form onsubmit="handleAuthSubmit(event, 'Sign Up')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 font-semibold">Full Name</label>
+                        <input type="text" required placeholder="Alexander" class="w-full px-4 py-3 bg-gray-950 border border-gray-800 focus:border-purple-500 rounded-xl text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 font-semibold">Email Address</label>
+                        <input type="email" required placeholder="name@nexuslab.com" class="w-full px-4 py-3 bg-gray-950 border border-gray-800 focus:border-purple-500 rounded-xl text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1 font-semibold">Password</label>
+                        <input type="password" required placeholder="••••••••" class="w-full px-4 py-3 bg-gray-950 border border-gray-800 focus:border-purple-500 rounded-xl text-sm text-white focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-bold rounded-xl cursor-pointer hover:opacity-90 transition-opacity">Register</button>
+                </form>
+                <div class="mt-6 text-center text-xs text-gray-400">
+                    Already have an account? <button onclick="switchAuthMode('signin')" class="text-purple-400 hover:underline font-bold cursor-pointer">Sign In</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-6 z-50 bg-gray-900 border border-purple-500/30 px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <span id="toast-msg" class="text-xs font-semibold text-gray-200"></span>
+    </div>
+
+    <!-- SCRIPT LOADING UTAMA -->
+    <script src="script-loading.js" defer></script>
+
+    <!-- PROGRAMMING FRONTEND CORE LOGIC -->
+    <script>
+        // DATA BASE PRODUK NEXUSLAB
+        const PRODUCTS = [
+            // === KATEGORI MEN'S GEAR ===
+            { id: 'm1', category: 'men', subcategory: 'shirt', name: 'AeroWeave Oxford Shirt', price: 450000, img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80', desc: 'Kemeja Oxford premium serat tinggi yang bernapas, cocok untuk gaya kerja taktis-kasual.' },
+            { id: 'm2', category: 'men', subcategory: 'tshirt', name: 'Nexus Tech Oversized Tee', price: 249000, img: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80', desc: 'Kaos oversized berbahan katun bambu super halus dengan logo reflektif futuristik.' },
+            { id: 'm3', category: 'men', subcategory: 'shoes', name: 'Quantum Runner Sneakers', price: 1599000, img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80', desc: 'Sepatu lari ultra ringan dengan struktur sol berdensitas ganda untuk kenyamanan maksimal.' },
+            { id: 'm4', category: 'men', subcategory: 'pants', name: 'Stealth Tactical Cargo Pants', price: 520000, img: 'https://images.unsplash.com/photo-1517423568366-8b83523034fd?auto=format&fit=crop&w=600&q=80', desc: 'Celana kargo taktis berbahan ripstop anti-air dengan saku penyimpanan modular fungsional.' },
+            { id: 'm5', category: 'men', subcategory: 'bag', name: 'Apex Waterproof Back-Armor', price: 899000, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80', desc: 'Tas ransel komuter tahan cuaca ekstrem dengan slot laptop 16 inci anti-guncangan.' },
+            { id: 'm6', category: 'men', subcategory: 'accessories', name: 'Carbon Fiber Mag-Shield Wallet', price: 350000, img: 'https://images.unsplash.com/photo-1627124357621-c1e13fa13fbb?auto=format&fit=crop&w=600&q=80', desc: 'Dompet serat karbon asli super ramping berteknologi proteksi RFID nirkabel.' },
+
+            // === KATEGORI WOMEN'S GEAR ===
+            { id: 'w1', category: 'women', subcategory: 'shirt', name: 'Lumina Premium Satin Blouse', price: 499000, img: 'https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?auto=format&fit=crop&w=600&q=80', desc: 'Blus wanita premium berpotongan modern elegan dengan kemilau satin mewah nan anggun.' },
+            { id: 'w2', category: 'women', subcategory: 'tshirt', name: 'CyberFit Cropped Active Tee', price: 189000, img: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80', desc: 'Kaos crop bahan rajut elastis sejuk, didesain khusus pas badan untuk aktivitas urban dinamis.' },
+            { id: 'w3', category: 'women', subcategory: 'shoes', name: 'Aero Cushion Trainer V2', price: 1450000, img: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80', desc: 'Sepatu fitness canggih dengan bantalan udara penuh penahan beban lutut saat olahraga.' },
+            { id: 'w4', category: 'women', subcategory: 'pants', name: 'Matrix High-Waist Trousers', price: 475000, img: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80', desc: 'Celana panjang high-waist berpotongan lurus, mempertegas siluet jenjang dan profesional.' },
+            { id: 'w5', category: 'women', subcategory: 'bag', name: 'Luna Sleek Leather Crossbody', price: 1200000, img: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80', desc: 'Tas selempang kulit sapi asli berpola minimalis dengan hardware baja bernuansa gelap.' },
+            { id: 'w6', category: 'women', subcategory: 'accessories', name: 'Minimalist Chrono Gold Watch', price: 1850000, img: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80', desc: 'Jam tangan kuarsa berdiameter ramping dengan kaca kristal safir tahan goresan.' },
+
+            // === KATEGORI FEATURED PACK ===
+            { id: 'f1', category: 'featured', subcategory: '', name: 'Nexus Cyberpunk Setup Bundle', price: 1250000, img: 'https://images.unsplash.com/photo-1616440347437-b1c73416efc2?auto=format&fit=crop&w=600&q=80', desc: 'Paket setup impian berisi desk mat felt premium, aluminum monitor stand, dan strip LED RGB pintar.' },
+            { id: 'f2', category: 'featured', subcategory: '', name: 'Quantum Core Custom Keyboard', price: 2999000, img: 'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=600&q=80', desc: 'Edisi Terbatas. Keyboard mekanikal 75% CNC anodized, hot-swappable dengan switch premium berkarakter suara berat.' },
+            { id: 'f3', category: 'featured', subcategory: '', name: 'Alpha Mech Shield Tech Jacket', price: 2150000, img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80', desc: 'Jaket techwear modular dengan teknologi cangkang anti angin kencang (storm-proof) dan multi-pocket utilitas.' },
+
+            // === KATEGORI UNISEX CLOTHING ===
+            { id: 'c1', category: 'clothing', subcategory: '', name: 'Hyperloop Heavyweight Hoodie', price: 599000, img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80', desc: 'Hoodie unisex tebal berukuran 400 gsm berbahan katun fleece organik super nyaman dipakai segala rentang usia.' },
+            { id: 'c2', category: 'clothing', subcategory: '', name: 'Mini-Nexus Kids Cyber Sweater', price: 349000, img: 'https://images.unsplash.com/photo-1621905252507-b354bc25edac?auto=format&fit=crop&w=600&q=80', desc: 'Rajutan hangat anak-anak dengan logo piksel retro 8-bit yang lucu dan berkarakter.' },
+            { id: 'c3', category: 'clothing', subcategory: '', name: 'All-Weather Fleece Tech Beanie', price: 185000, img: 'https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?auto=format&fit=crop&w=600&q=80', desc: 'Kupluk penahan dingin ekstrim unisex dengan tekstur lembut microfleece di bagian dalam kepala.' },
+
+            // === KATEGORI ELECTRONICS ===
+            { id: 'e1', category: 'electronics', subcategory: '', name: 'Valkyrie Workstation PC Rig', price: 34500000, img: 'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80', desc: 'Rig PC performa ekstrim berpendingin cairan kustom. Dikonfigurasi penuh untuk kalkulasi AI dan grafis 3D kelas berat.' },
+            { id: 'e2', category: 'electronics', subcategory: '', name: 'ApexBook Pro Carbon 16"', price: 28999000, img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80', desc: 'Ultrabook teringan bermutu serat karbon dengan layar OLED murni 120Hz dan chip pemrosesan saraf neural.' },
+            { id: 'e3', category: 'electronics', subcategory: '', name: 'Nova Smartwatch Mil-Spec X', price: 3899000, img: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=600&q=80', desc: 'Smartwatch bersertifikat uji militer dengan baterai bertahan 14 hari serta navigasi satelit dual-band.' },
+            { id: 'e4', category: 'electronics', subcategory: '', name: 'Pro-Grip Magnesium Mouse', price: 1650000, img: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80', desc: 'Mouse nirkabel berongga magnesium premium seberat 39 gram, sangat responsif tanpa hambatan.' },
+            { id: 'e5', category: 'electronics', subcategory: '', name: 'OLED Ultra-Wide TV 55" Panel', price: 12900000, img: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=600&q=80', desc: 'TV layar lebar panel OLED murni dengan saturasi warna sempurna berkecepatan respon gambar 0.1ms.' }
+        ];
+
+        // SUB KATEGORI DATA UNTUK MEN / WOMEN
+        const SUB_CATEGORIES = [
+            { key: 'all', label: 'All Items' },
+            { key: 'shirt', label: 'Shirts' },
+            { key: 'tshirt', label: 'T-Shirts' },
+            { key: 'shoes', label: 'Shoes' },
+            { key: 'pants', label: 'Pants' },
+            { key: 'bag', label: 'Bags' },
+            { key: 'accessories', label: 'Accessories' }
+        ];
+
+        // ACTIVE STATE
+        let activeMainCategory = 'men';
+        let activeSubCategory = 'all';
+        let cart = [];
+
+        // ON PAGE LOAD
+        window.addEventListener('DOMContentLoaded', () => {
+            syncCartFromStorage();
+            renderCategoryControls();
+            renderProducts();
+            loadProvinces(); // Mulai load provinsi di balik layar untuk estimasi ongkir
+            lucide.createIcons();
+        });
+
+        // Hapus loader screen saat aset web selesai sepenuhnya termuat
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('nexus-loader');
+            if (loader) {
+                loader.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => loader.remove(), 700);
+            }
+        });
+
+        // 1. KENDALI KATEGORI & FILTERING
+        function changeMainCategory(category) {
+            activeMainCategory = category;
+            activeSubCategory = 'all'; // Reset sub-kategori ke All saat pindah kategori utama
+            
+            // Perbarui class tombol utama
+            const mainCategories = ['men', 'women', 'featured', 'clothing', 'electronics'];
+            mainCategories.forEach(cat => {
+                const btn = document.getElementById(`main-${cat}`);
+                if (cat === category) {
+                    btn.className = "px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-purple-600 text-white transition-all duration-200 cursor-pointer flex items-center gap-2";
+                } else {
+                    btn.className = "px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider bg-gray-900 border border-gray-800 text-gray-400 hover:text-white transition-all duration-200 cursor-pointer flex items-center gap-2";
+                }
+            });
+
+            renderCategoryControls();
+            renderProducts();
+        }
+
+        function changeSubCategory(subCategory) {
+            activeSubCategory = subCategory;
+            
+            // Perbarui visualisasi tombol sub-kategori
+            SUB_CATEGORIES.forEach(sub => {
+                const btn = document.getElementById(`sub-${sub.key}`);
+                if (btn) {
+                    if (sub.key === subCategory) {
+                        btn.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white cursor-pointer transition-all";
+                    } else {
+                        btn.className = "px-4 py-2 rounded-lg text-xs font-semibold bg-gray-900 border border-gray-850 text-gray-400 hover:text-white cursor-pointer transition-all";
+                    }
+                }
+            });
+
+            renderProducts();
+        }
+
+        function renderCategoryControls() {
+            const wrapper = document.getElementById('subcategory-wrapper');
+            const container = document.getElementById('subcategory-buttons-container');
+            const subTitle = document.getElementById('sub-title');
+
+            // Sub-kategori hanya aktif di Men's Gear dan Women's Gear
+            if (activeMainCategory === 'men' || activeMainCategory === 'women') {
+                wrapper.classList.remove('hidden');
+                subTitle.innerText = `Filtering ${activeMainCategory.toUpperCase()}'s Sub-Categories`;
+                
+                container.innerHTML = '';
+                SUB_CATEGORIES.forEach(sub => {
+                    const isActive = sub.key === activeSubCategory;
+                    const activeClass = "px-4 py-2 rounded-lg text-xs font-semibold bg-blue-600 text-white cursor-pointer transition-all";
+                    const inactiveClass = "px-4 py-2 rounded-lg text-xs font-semibold bg-gray-900 border border-gray-850 text-gray-400 hover:text-white cursor-pointer transition-all";
+                    
+                    container.innerHTML += `
+                        <button onclick="changeSubCategory('${sub.key}')" id="sub-${sub.key}" class="${isActive ? activeClass : inactiveClass}">
+                            ${sub.label}
+                        </button>
+                    `;
+                });
+            } else {
+                // Sembunyikan sub-filter jika memilih Featured, Clothing, atau Electronics
+                wrapper.classList.add('hidden');
+            }
+        }
+
+        // 2. RENDER LIST PRODUK DINAMIS
+        function renderProducts() {
+            const grid = document.getElementById('catalog-grid');
+            grid.innerHTML = '';
+
+            // Filter data produk yang sesuai
+            const filteredProducts = PRODUCTS.filter(p => {
+                const matchMain = p.category === activeMainCategory;
+                if (!matchMain) return false;
+
+                // Jika di kategori men/women, cocokkan dengan sub-kategori juga
+                if (activeMainCategory === 'men' || activeMainCategory === 'women') {
+                    if (activeSubCategory === 'all') return true;
+                    return p.subcategory === activeSubCategory;
+                }
+                return true;
+            });
+
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-20 text-center text-gray-500 font-light text-sm">
+                        <i data-lucide="package-open" class="w-12 h-12 text-gray-600 mx-auto mb-3"></i>
+                        Belum ada item yang terdaftar di kategori ini.
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            filteredProducts.forEach(p => {
+                const itemCard = `
+                    <div class="bg-gray-900/30 border border-gray-800/60 rounded-2xl overflow-hidden hover:border-purple-500/40 hover:shadow-lg hover:shadow-purple-500/5 transition-all duration-300 flex flex-col group">
+                        <div class="relative pt-[72%] bg-black/50 overflow-hidden">
+                            <img src="${p.img}" alt="${p.name}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            ${p.subcategory ? `
+                                <span class="absolute top-4 left-4 px-2.5 py-1 text-[10px] uppercase font-extrabold tracking-wider bg-purple-500/10 border border-purple-500/30 text-purple-400 rounded-lg">
+                                    ${p.subcategory}
+                                </span>
+                            ` : ''}
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-1.5">
+                                <h3 class="text-white font-bold text-base group-hover:text-purple-400 transition-colors leading-snug">${p.name}</h3>
+                                <p class="text-gray-400 text-xs font-light leading-relaxed line-clamp-2">${p.desc}</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-4 border-t border-gray-800/40">
+                                <span class="text-white font-mono font-extrabold text-sm sm:text-base">Rp ${p.price.toLocaleString('id-ID')}</span>
+                                <button onclick="addToCart('${p.name}', ${p.price}, '${p.img}')" class="px-3.5 py-2 rounded-xl bg-gray-800 text-white hover:bg-purple-600 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += itemCard;
+            });
+
+            lucide.createIcons();
+        }
+
+        // 3. CART SYSTEM (LOCALSTORAGE)
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            } else {
+                modal.classList.add('opacity-0');
+                setTimeout(() => modal.classList.add('hidden'), 300);
+            }
+        }
+
+        function syncCartFromStorage() {
+            const stored = localStorage.getItem('nexus_cart');
+            cart = stored ? JSON.parse(stored) : [];
+            document.getElementById('cart-badge').innerText = cart.length;
+            updateCartUI();
+        }
+
+        function addToCart(name, price, img) {
+            cart.push({ name, price, img });
+            localStorage.setItem('nexus_cart', JSON.stringify(cart));
+            document.getElementById('cart-badge').innerText = cart.length;
+            showToast(`Sukses memasukkan ${name}!`);
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('nexus_cart', JSON.stringify(cart));
+            document.getElementById('cart-badge').innerText = cart.length;
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+            const estimasiOngkirContainer = document.getElementById('shipping-estimator-container');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-gray-500 text-sm text-center py-12 font-light">Keranjang belanja kamu kosong.</p>`;
+                totalEl.innerText = "Rp 0";
+                estimasiOngkirContainer.classList.add('hidden'); // Sembunyikan panel estimasi ongkir jika kosong
+                return;
+            }
+
+            estimasiOngkirContainer.classList.remove('hidden'); // Munculkan panel ongkir jika ada item
+            container.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const row = document.createElement('div');
+                row.className = "flex items-center gap-3.5 p-3 bg-gray-950/80 border border-gray-900 rounded-xl relative group";
+                row.innerHTML = `
+                    <img src="${item.img}" class="w-12 h-12 object-cover rounded-lg border border-gray-800">
+                    <div class="flex-1 min-w-0">
+                        <h5 class="text-xs font-bold text-white truncate">${item.name}</h5>
+                        <p class="text-[11px] text-purple-400 font-semibold mt-0.5">Rp ${item.price.toLocaleString('id-ID')}</p>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="p-2 text-gray-500 hover:text-red-400 transition-colors cursor-pointer rounded-lg hover:bg-gray-900">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                `;
+                container.appendChild(row);
+            });
+
+            totalEl.innerText = `Rp ${total.toLocaleString('id-ID')}`;
+            lucide.createIcons();
+        }
+
+        // 4. INTEGRASI ESTIMASI ONGKIR REAL-TIME KOMERCE BACKEND
+        async function loadProvinces() {
+            const provinceSelect = document.getElementById('shipping-province');
+            try {
+                // Fetch dari API yang dideklarasikan di server.js kamu
+                const res = await fetch('/api/provinces');
+                const data = await res.json();
+                
+                provinceSelect.innerHTML = '<option value="">-- Pilih Provinsi --</option>';
+                data.forEach(prov => {
+                    const id = prov.province_id || prov.id;
+                    const name = prov.province || prov.name;
+                    provinceSelect.innerHTML += `<option value="${id}">${name}</option>`;
+                });
+            } catch (err) {
+                console.error("Gagal mendapatkan data provinsi:", err);
+                provinceSelect.innerHTML = '<option value="">Gagal memuat data provinsi</option>';
+            }
+        }
+
+        async function handleProvinceChange() {
+            const provinceSelect = document.getElementById('shipping-province');
+            const citySelect = document.getElementById('shipping-city');
+            const selectedProvId = provinceSelect.value;
+
+            if (!selectedProvId) {
+                citySelect.innerHTML = '<option value="">Pilih provinsi terlebih dahulu</option>';
+                citySelect.disabled = true;
+                return;
+            }
+
+            citySelect.disabled = false;
+            citySelect.innerHTML = '<option value="">Mengambil data kota...</option>';
+
+            try {
+                // Fetch dari API Komerce Cities sesuai dengan provinceId yang diubah
+                const res = await fetch(`/api/cities/${selectedProvId}`);
+                const data = await res.json();
+
+                citySelect.innerHTML = '<option value="">-- Pilih Kota / Kabupaten --</option>';
+                data.forEach(city => {
+                    const id = city.city_id || city.id;
+                    const name = `${city.type || ''} ${city.city_name || city.name || ''}`.trim();
+                    citySelect.innerHTML += `<option value="${id}">${name}</option>`;
+                });
+            } catch (err) {
+                console.error("Gagal memuat data kota:", err);
+                citySelect.innerHTML = '<option value="">Gagal mengambil data kota</option>';
+            }
+        }
+
+        async function calculateShippingCost() {
+            const citySelect = document.getElementById('shipping-city');
+            const courierSelect = document.getElementById('shipping-courier');
+            const resultDiv = document.getElementById('shipping-cost-result');
+
+            const destinationId = citySelect.value;
+            const courier = courierSelect.value;
+
+            if (!destinationId) {
+                alert('Tolong pilih kota tujuan pengiriman terlebih dahulu!');
+                return;
+            }
+
+            resultDiv.classList.remove('hidden');
+            resultDiv.innerHTML = '<div class="text-center py-2"><span class="animate-pulse text-purple-400 font-bold text-[11px]">Sedang menghitung tarif asli...</span></div>';
+
+            try {
+                // Hitung Ongkir dengan POST request ke backend kamu /api/cost
+                const response = await fetch('/api/cost', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        destination_id: destinationId,
+                        couriers: [courier]
+                    })
+                });
+
+                const data = await response.json();
+                resultDiv.innerHTML = '';
+
+                // Handle jika terjadi error atau data kosong
+                if (!data || data.error || (data.costs && data.costs.length === 0)) {
+                    resultDiv.innerHTML = '<p class="text-red-400 font-semibold">Gagal mendapatkan biaya. Layanan kurir tidak tersedia untuk rute ini.</p>';
+                    return;
+                }
+
+                const costs = data.costs || data;
+                if (Array.isArray(costs)) {
+                    let costHtml = `<p class="font-extrabold text-white text-xs mb-2 uppercase tracking-wider border-b border-gray-900 pb-1.5 flex items-center gap-1.5"><i data-lucide="info" class="w-3.5 h-3.5"></i> Layanan Tersedia:</p>`;
+                    costs.forEach(service => {
+                        const serviceName = service.service || service.description || 'Reguler';
+                        const costValue = service.cost && service.cost[0] ? service.cost[0].value : (service.price || 0);
+                        const etd = service.cost && service.cost[0] ? service.cost[0].etd : (service.etd || '-');
+
+                        costHtml += `
+                            <div class="flex items-center justify-between py-1 border-b border-gray-900/50">
+                                <div>
+                                    <span class="font-bold text-white text-xs block">${serviceName}</span>
+                                    <span class="text-[10px] text-gray-500 font-light">Estimasi: ${etd} hari</span>
+                                </div>
+                                <span class="font-mono text-emerald-400 font-bold">Rp ${costValue.toLocaleString('id-ID')}</span>
+                            </div>
+                        `;
+                    });
+                    resultDiv.innerHTML = costHtml;
+                } else {
+                    const price = costs.price || costs.cost || 0;
+                    resultDiv.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-white">Tarif Pengiriman:</span>
+                            <span class="font-mono text-emerald-400 font-bold">Rp ${price.toLocaleString('id-ID')}</span>
+                        </div>
+                    `;
+                }
+                lucide.createIcons();
+
+            } catch (err) {
+                console.error("Gagal menghitung tarif ongkir:", err);
+                resultDiv.innerHTML = '<p class="text-red-400">Gagal terhubung ke modul pengiriman backend.</p>';
+            }
+        }
+
+        // 5. MODAL AUTH & TOAST
+        const authModal = document.getElementById('auth-modal');
+        const authCard = document.getElementById('auth-card');
+        const signinWrapper = document.getElementById('signin-form-wrapper');
+        const signupWrapper = document.getElementById('signup-form-wrapper');
+
+        function openAuthModal(mode) {
+            switchAuthMode(mode);
+            authModal.classList.remove('hidden');
+            setTimeout(() => {
+                authModal.classList.remove('opacity-0');
+                authCard.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeAuthModal() {
+            authModal.classList.add('opacity-0');
+            authCard.classList.add('scale-95');
+            setTimeout(() => authModal.classList.add('hidden'), 300);
+        }
+
+        function switchAuthMode(mode) {
+            if (mode === 'signin') {
+                signinWrapper.classList.remove('hidden');
+                signupWrapper.classList.add('hidden');
+            } else {
+                signinWrapper.classList.add('hidden');
+                signupWrapper.classList.remove('hidden');
+            }
+        }
+
+        function handleAuthSubmit(e, actionType) {
+            e.preventDefault();
+            closeAuthModal();
+            showToast(`${actionType} Berhasil!`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2500);
+        }
+    </script>
+</body>
+</html>
